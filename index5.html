@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechMind - O melhor conteúdo de tecnologia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .tecmundo-red { background-color: #e60012; }
+        .hover-red:hover { background-color: #cc0010; }
+        .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease; }
+        .card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.1); }
+        .fade-in { animation: fadeIn 0.3s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .modal-backdrop { backdrop-filter: blur(4px); }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Main Site -->
+    <div id="mainSite">
+        <!-- Top Red Header -->
+        <header class="tecmundo-red text-white">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="flex items-center justify-between py-3">
+                    <div class="flex items-center space-x-6">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 bg-white rounded flex items-center justify-center">
+                                <span class="text-red-600 font-bold text-lg">T</span>
+                            </div>
+                            <h1 class="text-2xl font-bold">TechMind</h1>
+                        </div>
+                        <nav class="hidden md:flex space-x-6 text-sm">
+                            <a href="#" class="hover:text-gray-200 transition-colors">INÍCIO</a>
+                            <a href="#" class="hover:text-gray-200 transition-colors">NOTÍCIAS</a>
+                            <a href="#" class="hover:text-gray-200 transition-colors">REVIEWS</a>
+                            <a href="#" class="hover:text-gray-200 transition-colors">TUTORIAIS</a>
+                            <a href="#" class="hover:text-gray-200 transition-colors">GAMES</a>
+                            <a href="#" class="hover:text-gray-200 transition-colors">VÍDEOS</a>
+                        </nav>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button id="adminPanelBtn" class="bg-white bg-opacity-20 hover:bg-opacity-30 px-3 py-1 rounded text-sm font-medium transition-colors hidden">
+                            🔧 Painel Admin
+                        </button>
+                        <div class="hidden md:flex items-center bg-white bg-opacity-20 rounded px-3 py-1">
+                            <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/>
+                            </svg>
+                            <input type="text" placeholder="Buscar..." class="bg-transparent placeholder-white text-white text-sm outline-none w-32">
+                        </div>
+                        <button class="md:hidden">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- White Navigation Bar -->
+        <nav class="bg-white border-b border-gray-200 sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="flex items-center justify-between py-3">
+                    <div class="flex items-center space-x-8">
+                        <div class="relative group">
+                            <button class="flex items-center space-x-1 text-gray-700 hover:text-red-600 font-medium">
+                                <span>CATEGORIAS</span>
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                                </svg>
+                            </button>
+                            <div class="absolute top-full left-0 mt-1 w-64 bg-white rounded-lg shadow-xl border opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                                <div class="p-2" id="categoriesDropdown">
+                                    <!-- Categories will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                        <a href="#" class="text-gray-700 hover:text-red-600 font-medium text-sm">MAIS LIDAS</a>
+                        <a href="#" class="text-gray-700 hover:text-red-600 font-medium text-sm">ESPECIAIS</a>
+                    </div>
+                    <div class="flex items-center space-x-4 text-sm">
+                        <span class="text-gray-500" id="currentDate">Quinta, 21 de dezembro de 2024</span>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-gray-500">Seguir:</span>
+                            <a href="#" class="text-blue-600 hover:text-blue-800">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                                </svg>
+                            </a>
+                            <a href="#" class="text-blue-700 hover:text-blue-900">
+                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="max-w-7xl mx-auto px-4 py-6">
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                <!-- Main Content Area -->
+                <div class="lg:col-span-3">
+                    <!-- Featured Article -->
+                    <div id="featuredArticle">
+                        <!-- Featured article will be loaded here -->
+                    </div>
+
+                    <!-- News Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6" id="newsGrid">
+                        <!-- News articles will be loaded here -->
+                    </div>
+
+                    <!-- More News List -->
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <h2 class="text-xl font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">Últimas Notícias</h2>
+                        <div class="space-y-4" id="latestNews">
+                            <!-- Latest news will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <aside class="lg:col-span-1">
+                    <!-- Most Read -->
+                    <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4 border-b border-gray-200 pb-2">Mais Lidas</h3>
+                        <div class="space-y-4" id="mostRead">
+                            <!-- Most read articles will be loaded here -->
+                        </div>
+                    </div>
+
+                    <!-- Newsletter -->
+                    <div class="bg-red-600 text-white rounded-lg p-6 mb-6">
+                        <h3 class="text-lg font-bold mb-3">Newsletter TechMind</h3>
+                        <p class="text-sm mb-4 text-red-100">
+                            Receba as principais notícias de tecnologia direto no seu email.
+                        </p>
+                        <div class="space-y-3">
+                            <input type="email" id="newsletterEmail" placeholder="Seu melhor email" class="w-full px-3 py-2 rounded text-gray-900 text-sm outline-none">
+                            <button id="subscribeBtn" class="w-full bg-white text-red-600 py-2 rounded font-semibold text-sm hover:bg-gray-100 transition-colors">
+                                Inscrever-se
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Social Media -->
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <h3 class="text-lg font-bold text-gray-900 mb-4">Siga-nos</h3>
+                        <div class="space-y-3">
+                            <a href="#" class="flex items-center space-x-3 p-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors">
+                                <svg class="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"/>
+                                </svg>
+                                <span class="font-medium text-gray-700">Twitter</span>
+                            </a>
+                            <a href="#" class="flex items-center space-x-3 p-3 bg-blue-50 rounded-lg hover:bg-blue-100 transition-colors">
+                                <svg class="w-5 h-5 text-blue-700" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                </svg>
+                                <span class="font-medium text-gray-700">Facebook</span>
+                            </a>
+                            <a href="#" class="flex items-center space-x-3 p-3 bg-red-50 rounded-lg hover:bg-red-100 transition-colors">
+                                <svg class="w-5 h-5 text-red-600" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+                                </svg>
+                                <span class="font-medium text-gray-700">YouTube</span>
+                            </a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-gray-900 text-white py-8 mt-12">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                    <div>
+                        <div class="flex items-center space-x-2 mb-4">
+                            <div class="w-8 h-8 bg-red-600 rounded flex items-center justify-center">
+                                <span class="text-white font-bold">T</span>
+                            </div>
+                            <h4 class="text-xl font-bold">TechMind</h4>
+                        </div>
+                        <p class="text-gray-400 text-sm">
+                            O melhor conteúdo de tecnologia, sempre atualizado e acessível.
+                        </p>
+                    </div>
+                    <div>
+                        <h5 class="font-semibold mb-3">Categorias</h5>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li><a href="#" class="hover:text-white transition-colors">Notícias</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Reviews</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Tutoriais</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Games</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="font-semibold mb-3">Empresa</h5>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li><a href="#" class="hover:text-white transition-colors">Sobre</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Contato</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Publicidade</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Trabalhe Conosco</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h5 class="font-semibold mb-3">Legal</h5>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li><a href="#" class="hover:text-white transition-colors">Termos de Uso</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Política de Privacidade</a></li>
+                            <li><a href="#" class="hover:text-white transition-colors">Cookies</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="border-t border-gray-800 mt-8 pt-8 text-center text-sm text-gray-400">
+                    <p>&copy; 2024 TechMind. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="hidden">
+        <!-- Login Screen -->
+        <div id="loginScreen" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-red-600 to-red-800">
+            <div class="bg-white rounded-lg shadow-xl p-8 w-full max-w-md">
+                <div class="text-center mb-8">
+                    <div class="w-16 h-16 bg-red-600 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <span class="text-white font-bold text-2xl">T</span>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-900">TechMind Admin</h1>
+                    <p class="text-gray-600">Painel de Administração</p>
+                </div>
+                <form id="loginForm" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Usuário</label>
+                        <input type="text" id="username" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none" placeholder="Digite seu usuário" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Senha</label>
+                        <input type="password" id="password" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none" placeholder="Digite sua senha" required>
+                    </div>
+                    <button type="submit" class="w-full tecmundo-red hover-red text-white py-2 rounded-lg font-semibold transition-colors">
+                        Entrar
+                    </button>
+
+                    <button type="button" id="backToSiteBtn" class="w-full bg-gray-500 hover:bg-gray-600 text-white py-2 rounded-lg font-semibold transition-colors">
+                        ← Voltar ao Site
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="hidden">
+            <!-- Header -->
+            <header class="tecmundo-red text-white shadow-lg">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="flex items-center justify-between py-4">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                                <span class="text-red-600 font-bold text-lg">T</span>
+                            </div>
+                            <div>
+                                <h1 class="text-xl font-bold">TechMind Admin</h1>
+                                <p class="text-sm text-red-100">Painel de Administração</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <button id="viewSiteBtn" class="bg-red-700 hover:bg-red-800 px-4 py-2 rounded text-sm font-medium transition-colors">
+                                👁️ Ver Site
+                            </button>
+                            <span class="text-sm">Bem-vindo, <strong id="currentUser">Admin</strong></span>
+                            <button id="logoutBtn" class="bg-red-700 hover:bg-red-800 px-4 py-2 rounded text-sm font-medium transition-colors">
+                                Sair
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Navigation -->
+            <nav class="bg-white border-b border-gray-200">
+                <div class="max-w-7xl mx-auto px-4">
+                    <div class="flex space-x-8 py-4">
+                        <button class="nav-tab active text-red-600 border-b-2 border-red-600 pb-2 font-medium" data-tab="posts">
+                            📝 Gerenciar Posts
+                        </button>
+                        <button class="nav-tab text-gray-600 hover:text-red-600 pb-2 font-medium transition-colors" data-tab="analytics">
+                            📊 Estatísticas
+                        </button>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main class="max-w-7xl mx-auto px-4 py-6">
+                <!-- Posts Management Tab -->
+                <div id="postsTab" class="tab-content">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-900">Gerenciar Posts</h2>
+                        <button id="newPostBtn" class="tecmundo-red hover-red text-white px-6 py-2 rounded-lg font-semibold transition-colors">
+                            ➕ Novo Post
+                        </button>
+                    </div>
+
+                    <!-- Posts List -->
+                    <div class="bg-white rounded-lg shadow-sm overflow-hidden">
+                        <div class="overflow-x-auto">
+                            <table class="w-full">
+                                <thead class="bg-gray-50">
+                                    <tr>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Título</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Categoria</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Visualizações</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Data</th>
+                                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="postsTableBody" class="bg-white divide-y divide-gray-200">
+                                    <!-- Posts will be loaded here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Analytics Tab -->
+                <div id="analyticsTab" class="tab-content hidden">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">Estatísticas do Site</h2>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white rounded-lg shadow-sm p-6">
+                            <div class="flex items-center">
+                                <div class="p-2 bg-blue-100 rounded-lg">
+                                    <svg class="w-6 h-6 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">Total de Posts</p>
+                                    <p class="text-2xl font-semibold text-gray-900" id="totalPosts">0</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg shadow-sm p-6">
+                            <div class="flex items-center">
+                                <div class="p-2 bg-green-100 rounded-lg">
+                                    <svg class="w-6 h-6 text-green-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M13 6a3 3 0 11-6 0 3 3 0 016 0zM18 8a2 2 0 11-4 0 2 2 0 014 0zM14 15a4 4 0 00-8 0v3h8v-3z"/>
+                                    </svg>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">Posts Publicados</p>
+                                    <p class="text-2xl font-semibold text-gray-900" id="publishedPosts">0</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg shadow-sm p-6">
+                            <div class="flex items-center">
+                                <div class="p-2 bg-yellow-100 rounded-lg">
+                                    <svg class="w-6 h-6 text-yellow-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                                    </svg>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">Rascunhos</p>
+                                    <p class="text-2xl font-semibold text-gray-900" id="draftPosts">0</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white rounded-lg shadow-sm p-6">
+                            <div class="flex items-center">
+                                <div class="p-2 bg-purple-100 rounded-lg">
+                                    <svg class="w-6 h-6 text-purple-600" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        <path fill-rule="evenodd" d="M1.323 11.447C2.811 6.976 7.028 3.75 12.001 3.75c4.97 0 9.185 3.223 10.675 7.69.12.362.12.752 0 1.113-1.487 4.471-5.705 7.697-10.677 7.697-4.97 0-9.186-3.223-10.675-7.69a1.762 1.762 0 010-1.113zM17.25 12a5.25 5.25 0 11-10.5 0 5.25 5.25 0 0110.5 0z" clip-rule="evenodd"/>
+                                    </svg>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">Total Visualizações</p>
+                                    <p class="text-2xl font-semibold text-gray-900" id="totalViews">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Post Modal -->
+    <div id="postModal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto m-4">
+            <div class="flex items-center justify-between p-6 border-b border-gray-200">
+                <h3 id="modalTitle" class="text-xl font-bold text-gray-900">Novo Post</h3>
+                <button id="closeModal" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <form id="postForm" class="p-6 space-y-6">
+                <input type="hidden" id="postId">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Título *</label>
+                        <input type="text" id="postTitle" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Categoria *</label>
+                        <select id="postCategory" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none" required>
+                            <option value="">Selecione uma categoria</option>
+                            <option value="tecnologia">Notícias de Tecnologia</option>
+                            <option value="tutorial">Tutoriais e Dicas</option>
+                            <option value="ia">Inteligência Artificial</option>
+                            <option value="review">Review de Produtos</option>
+                            <option value="estudo">Guias de Estudo</option>
+                            <option value="ferramentas">Ferramentas Online</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Resumo *</label>
+                    <textarea id="postSummary" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none" placeholder="Breve descrição do post..." required></textarea>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Conteúdo *</label>
+                    <textarea id="postContent" rows="10" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none" placeholder="Conteúdo completo do post..." required></textarea>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                        <select id="postStatus" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none">
+                            <option value="draft">Rascunho</option>
+                            <option value="published">Publicado</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Tempo de Leitura (min)</label>
+                        <input type="number" id="readTime" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-red-500 focus:border-red-500 outline-none" min="1" value="5">
+                    </div>
+                </div>
+                <div class="flex justify-end space-x-4 pt-6 border-t border-gray-200">
+                    <button type="button" id="cancelBtn" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="tecmundo-red hover-red text-white px-6 py-2 rounded-lg font-semibold transition-colors">
+                        Salvar Post
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Article View Modal -->
+    <div id="articleModal" class="fixed inset-0 bg-black bg-opacity-50 modal-backdrop hidden items-center justify-center z-50">
+        <div class="bg-white rounded-lg shadow-xl w-full max-w-4xl max-h-[90vh] overflow-y-auto m-4">
+            <div class="flex items-center justify-between p-6 border-b border-gray-200">
+                <h3 id="articleModalTitle" class="text-xl font-bold text-gray-900">Artigo</h3>
+                <button id="closeArticleModal" class="text-gray-400 hover:text-gray-600">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="articleModalContent" class="p-6">
+                <!-- Article content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Storage and Categories
+        let posts = JSON.parse(localStorage.getItem('techmind_posts')) || [
+            {
+                id: 1,
+                title: "Como a Inteligência Artificial está revolucionando o desenvolvimento de software em 2024",
+                category: "ia",
+                summary: "Descubra as principais ferramentas de IA que estão transformando a forma como programamos, desde assistentes de código até sistemas de debugging automático.",
+                content: "A Inteligência Artificial está mudando drasticamente o cenário do desenvolvimento de software. Ferramentas como GitHub Copilot, ChatGPT e outras soluções baseadas em IA estão permitindo que desenvolvedores sejam mais produtivos e criem código de melhor qualidade.\n\nEssas tecnologias não apenas aceleram o processo de desenvolvimento, mas também ajudam a identificar bugs, otimizar performance e até mesmo sugerir melhores práticas de programação.\n\nO futuro do desenvolvimento está sendo moldado por essas inovações, e é essencial que profissionais da área se mantenham atualizados com essas tendências.",
+                status: "published",
+                readTime: 8,
+                date: "2024-12-21",
+                views: 1250
+            },
+            {
+                id: 2,
+                title: "Python para iniciantes: Guia completo 2024",
+                category: "tutorial",
+                summary: "Aprenda Python do zero com este guia prático e comece sua jornada na programação.",
+                content: "Python é uma das linguagens de programação mais populares e versáteis do mundo. Neste guia completo, você aprenderá desde os conceitos básicos até técnicas avançadas.\n\nComeçaremos com a instalação do Python, configuração do ambiente de desenvolvimento, e os primeiros passos com variáveis, loops e funções.\n\nAo final deste tutorial, você terá conhecimento suficiente para criar seus próprios projetos em Python e continuar sua jornada de aprendizado.",
+                status: "published",
+                readTime: 12,
+                date: "2024-12-20",
+                views: 980
+            },
+            {
+                id: 3,
+                title: "Os melhores notebooks para programação em 2024",
+                category: "review",
+                summary: "Análise completa dos notebooks mais indicados para desenvolvedores.",
+                content: "Escolher o notebook ideal para programação pode ser uma tarefa desafiadora. Nesta análise, avaliamos os melhores modelos disponíveis no mercado brasileiro.\n\nConsideramos fatores como processador, memória RAM, armazenamento, qualidade da tela e autonomia da bateria. Também analisamos o custo-benefício de cada modelo.\n\nNossas recomendações incluem opções para diferentes orçamentos, desde notebooks básicos para iniciantes até workstations profissionais.",
+                status: "published",
+                readTime: 10,
+                date: "2024-12-19",
+                views: 756
+            }
+        ];
+
+        let categories = [
+            { id: 'tecnologia', name: 'Notícias de Tecnologia', color: 'blue', icon: '📱' },
+            { id: 'tutorial', name: 'Tutoriais e Dicas', color: 'green', icon: '📚' },
+            { id: 'ia', name: 'Inteligência Artificial', color: 'purple', icon: '🤖' },
+            { id: 'review', name: 'Review de Produtos', color: 'orange', icon: '⭐' },
+            { id: 'estudo', name: 'Guias de Estudo', color: 'red', icon: '🎓' },
+            { id: 'ferramentas', name: 'Ferramentas Online', color: 'indigo', icon: '🛠️' }
+        ];
+
+        let currentUser = null;
+        let editingPostId = null;
+        let currentView = 'site'; // 'site' or 'admin'
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSiteContent();
+            updateCurrentDate();
+            
+            // Secret admin access - press Ctrl+Shift+A
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.shiftKey && e.key === 'A') {
+                    document.getElementById('adminPanelBtn').classList.remove('hidden');
+                    setTimeout(() => {
+                        document.getElementById('adminPanelBtn').classList.add('hidden');
+                    }, 5000); // Hide after 5 seconds
+                }
+            });
+        });
+
+        // Navigation between site and admin
+        document.getElementById('adminPanelBtn').addEventListener('click', function() {
+            currentView = 'admin';
+            document.getElementById('mainSite').classList.add('hidden');
+            document.getElementById('adminPanel').classList.remove('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('adminDashboard').classList.add('hidden');
+            document.getElementById('username').focus();
+        });
+
+        document.getElementById('backToSiteBtn').addEventListener('click', function() {
+            currentView = 'site';
+            document.getElementById('adminPanel').classList.add('hidden');
+            document.getElementById('mainSite').classList.remove('hidden');
+        });
+
+        document.getElementById('viewSiteBtn').addEventListener('click', function() {
+            currentView = 'site';
+            document.getElementById('adminPanel').classList.add('hidden');
+            document.getElementById('mainSite').classList.remove('hidden');
+            loadSiteContent(); // Refresh site content
+        });
+
+        // Authentication
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (username === 'brenute' && password === 'rbbl@2033') {
+                currentUser = username;
+                document.getElementById('currentUser').textContent = username;
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('adminDashboard').classList.remove('hidden');
+                loadAdminContent();
+            } else {
+                alert('Credenciais inválidas!');
+            }
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            currentUser = null;
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('adminDashboard').classList.add('hidden');
+            document.getElementById('loginForm').reset();
+        });
+
+        // Site Content Loading
+        function loadSiteContent() {
+            loadCategories();
+            loadFeaturedArticle();
+            loadNewsGrid();
+            loadLatestNews();
+            loadMostRead();
+        }
+
+        function updateCurrentDate() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            document.getElementById('currentDate').textContent = now.toLocaleDateString('pt-BR', options);
+        }
+
+        function loadCategories() {
+            const dropdown = document.getElementById('categoriesDropdown');
+            dropdown.innerHTML = '';
+
+            categories.forEach(category => {
+                const postsCount = posts.filter(p => p.category === category.id && p.status === 'published').length;
+                dropdown.innerHTML += `
+                    <a href="#" class="flex items-center space-x-3 p-3 rounded hover:bg-gray-50 transition-colors" onclick="filterByCategory('${category.id}')">
+                        <div class="w-6 h-6 bg-${category.color}-500 rounded flex items-center justify-center">
+                            <span class="text-white text-xs">${category.icon}</span>
+                        </div>
+                        <div class="flex-1">
+                            <span class="text-sm font-medium text-gray-700">${category.name}</span>
+                            <div class="text-xs text-gray-500">${postsCount} posts</div>
+                        </div>
+                    </a>
+                `;
+            });
+        }
+
+        function loadFeaturedArticle() {
+            const publishedPosts = posts.filter(p => p.status === 'published').sort((a, b) => new Date(b.date) - new Date(a.date));
+            if (publishedPosts.length === 0) return;
+
+            const featured = publishedPosts[0];
+            const category = categories.find(c => c.id === featured.category);
+            
+            document.getElementById('featuredArticle').innerHTML = `
+                <article class="bg-white rounded-lg shadow-sm overflow-hidden mb-6 card-hover">
+                    <div class="relative">
+                        <div class="h-64 bg-gradient-to-r from-${category.color}-600 to-${category.color}-700 flex items-center justify-center">
+                            <div class="text-6xl">${category.icon}</div>
+                        </div>
+                        <div class="absolute top-4 left-4">
+                            <span class="bg-red-600 text-white px-3 py-1 rounded text-sm font-semibold">DESTAQUE</span>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center space-x-4 text-sm text-gray-500 mb-3">
+                            <span>${category.name.toUpperCase()}</span>
+                            <span>•</span>
+                            <span>${new Date(featured.date).toLocaleDateString('pt-BR')} - ${new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'})}</span>
+                            <span>•</span>
+                            <span>Por TechMind</span>
+                        </div>
+                        <h1 class="text-2xl font-bold text-gray-900 mb-3 leading-tight">
+                            ${featured.title}
+                        </h1>
+                        <p class="text-gray-600 text-lg leading-relaxed mb-4">
+                            ${featured.summary}
+                        </p>
+                        <button onclick="viewArticle(${featured.id})" class="tecmundo-red hover-red text-white px-6 py-2 rounded font-semibold transition-colors">
+                            Ler matéria completa
+                        </button>
+                    </div>
+                </article>
+            `;
+        }
+
+        function loadNewsGrid() {
+            const publishedPosts = posts.filter(p => p.status === 'published').sort((a, b) => new Date(b.date) - new Date(a.date));
+            const gridPosts = publishedPosts.slice(1, 3); // Skip featured article
+            
+            const grid = document.getElementById('newsGrid');
+            grid.innerHTML = '';
+
+            gridPosts.forEach(post => {
+                const category = categories.find(c => c.id === post.category);
+                grid.innerHTML += `
+                    <article class="bg-white rounded-lg shadow-sm overflow-hidden card-hover">
+                        <div class="h-48 bg-gradient-to-r from-${category.color}-500 to-${category.color}-600 flex items-center justify-center">
+                            <div class="text-4xl">${category.icon}</div>
+                        </div>
+                        <div class="p-4">
+                            <div class="flex items-center space-x-2 text-xs text-gray-500 mb-2">
+                                <span class="bg-${category.color}-100 text-${category.color}-800 px-2 py-1 rounded">${category.name.split(' ')[0].toUpperCase()}</span>
+                                <span>${new Date(post.date).toLocaleDateString('pt-BR')}</span>
+                            </div>
+                            <h3 class="font-bold text-gray-900 mb-2 leading-tight">
+                                ${post.title}
+                            </h3>
+                            <p class="text-gray-600 text-sm mb-3">
+                                ${post.summary.substring(0, 100)}...
+                            </p>
+                            <button onclick="viewArticle(${post.id})" class="text-red-600 hover:text-red-800 font-semibold text-sm">Ler mais →</button>
+                        </div>
+                    </article>
+                `;
+            });
+        }
+
+        function loadLatestNews() {
+            const publishedPosts = posts.filter(p => p.status === 'published').sort((a, b) => new Date(b.date) - new Date(a.date));
+            const latestPosts = publishedPosts.slice(3, 6); // Skip featured and grid articles
+            
+            const container = document.getElementById('latestNews');
+            container.innerHTML = '';
+
+            latestPosts.forEach(post => {
+                const category = categories.find(c => c.id === post.category);
+                container.innerHTML += `
+                    <article class="flex items-start space-x-4 pb-4 border-b border-gray-100">
+                        <div class="w-20 h-16 bg-gradient-to-r from-${category.color}-500 to-${category.color}-600 rounded flex items-center justify-center flex-shrink-0">
+                            <div class="text-2xl">${category.icon}</div>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex items-center space-x-2 text-xs text-gray-500 mb-1">
+                                <span>${category.name.split(' ')[0].toUpperCase()}</span>
+                                <span>•</span>
+                                <span>${new Date(post.date).toLocaleDateString('pt-BR')} - ${new Date().toLocaleTimeString('pt-BR', {hour: '2-digit', minute: '2-digit'})}</span>
+                            </div>
+                            <h3 class="font-semibold text-gray-900 mb-1 cursor-pointer hover:text-red-600" onclick="viewArticle(${post.id})">
+                                ${post.title}
+                            </h3>
+                            <p class="text-gray-600 text-sm">
+                                ${post.summary.substring(0, 120)}...
+                            </p>
+                        </div>
+                    </article>
+                `;
+            });
+        }
+
+        function loadMostRead() {
+            const publishedPosts = posts.filter(p => p.status === 'published').sort((a, b) => b.views - a.views);
+            const mostReadPosts = publishedPosts.slice(0, 4);
+            
+            const container = document.getElementById('mostRead');
+            container.innerHTML = '';
+
+            mostReadPosts.forEach((post, index) => {
+                const bgColor = index === 0 ? 'bg-red-600' : 'bg-gray-600';
+                container.innerHTML += `
+                    <article class="flex items-start space-x-3">
+                        <span class="${bgColor} text-white text-xs font-bold px-2 py-1 rounded flex-shrink-0">${index + 1}</span>
+                        <div>
+                            <h4 class="font-semibold text-gray-900 text-sm mb-1 leading-tight cursor-pointer hover:text-red-600" onclick="viewArticle(${post.id})">
+                                ${post.title.substring(0, 60)}${post.title.length > 60 ? '...' : ''}
+                            </h4>
+                            <span class="text-xs text-gray-500">${post.views.toLocaleString()} visualizações</span>
+                        </div>
+                    </article>
+                `;
+            });
+        }
+
+        // Article viewing
+        function viewArticle(id) {
+            const post = posts.find(p => p.id === id);
+            if (!post) return;
+
+            // Increment views
+            post.views += 1;
+            localStorage.setItem('techmind_posts', JSON.stringify(posts));
+
+            const category = categories.find(c => c.id === post.category);
+            
+            document.getElementById('articleModalTitle').textContent = post.title;
+            document.getElementById('articleModalContent').innerHTML = `
+                <div class="space-y-6">
+                    <div class="flex items-center space-x-4 text-sm text-gray-500">
+                        <span class="bg-${category.color}-100 text-${category.color}-800 px-3 py-1 rounded font-semibold">${category.icon} ${category.name}</span>
+                        <span>${new Date(post.date).toLocaleDateString('pt-BR')}</span>
+                        <span>${post.readTime} min de leitura</span>
+                        <span>${post.views.toLocaleString()} visualizações</span>
+                    </div>
+                    <h1 class="text-3xl font-bold text-gray-900 leading-tight">${post.title}</h1>
+                    <p class="text-xl text-gray-600 leading-relaxed">${post.summary}</p>
+                    <div class="prose max-w-none">
+                        ${post.content.split('\n').map(paragraph => `<p class="mb-4 text-gray-700 leading-relaxed">${paragraph}</p>`).join('')}
+                    </div>
+                    <div class="border-t pt-6">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-4">
+                                <button class="flex items-center space-x-2 text-blue-600 hover:text-blue-800">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                                    </svg>
+                                    <span>Compartilhar</span>
+                                </button>
+                                <button class="flex items-center space-x-2 text-red-600 hover:text-red-800">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"/>
+                                    </svg>
+                                    <span>Curtir</span>
+                                </button>
+                            </div>
+                            <span class="text-sm text-gray-500">Publicado por TechMind</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('articleModal').classList.remove('hidden');
+            document.getElementById('articleModal').classList.add('flex');
+
+            // Refresh site content to update view counts
+            if (currentView === 'site') {
+                loadMostRead();
+            }
+        }
+
+        // Close article modal
+        document.getElementById('closeArticleModal').addEventListener('click', function() {
+            document.getElementById('articleModal').classList.add('hidden');
+            document.getElementById('articleModal').classList.remove('flex');
+        });
+
+        // Newsletter subscription
+        document.getElementById('subscribeBtn').addEventListener('click', function() {
+            const email = document.getElementById('newsletterEmail').value;
+            if (email && email.includes('@')) {
+                alert('Obrigado por se inscrever na newsletter!\nVocê receberá nossas novidades no email: ' + email);
+                document.getElementById('newsletterEmail').value = '';
+            } else {
+                alert('Por favor, insira um email válido.');
+            }
+        });
+
+        // Filter by category
+        function filterByCategory(categoryId) {
+            const category = categories.find(c => c.id === categoryId);
+            alert(`Filtrando posts da categoria: ${category.name}\nEm breve você verá apenas posts desta categoria!`);
+        }
+
+        // Admin Panel Functions
+        function loadAdminContent() {
+            loadAdminPosts();
+            updateAnalytics();
+        }
+
+        // Tab Navigation
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                const targetTab = this.dataset.tab;
+                
+                // Update active tab
+                document.querySelectorAll('.nav-tab').forEach(t => {
+                    t.classList.remove('active', 'text-red-600', 'border-b-2', 'border-red-600');
+                    t.classList.add('text-gray-600');
+                });
+                this.classList.add('active', 'text-red-600', 'border-b-2', 'border-red-600');
+                this.classList.remove('text-gray-600');
+
+                // Show target content
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.add('hidden');
+                });
+                document.getElementById(targetTab + 'Tab').classList.remove('hidden');
+
+                // Load data for specific tabs
+                if (targetTab === 'analytics') updateAnalytics();
+            });
+        });
+
+        function loadAdminPosts() {
+            const tbody = document.getElementById('postsTableBody');
+            tbody.innerHTML = '';
+
+            posts.forEach(post => {
+                const category = categories.find(c => c.id === post.category);
+                const statusBadge = post.status === 'published' 
+                    ? '<span class="px-2 py-1 text-xs font-semibold bg-green-100 text-green-800 rounded-full">Publicado</span>'
+                    : '<span class="px-2 py-1 text-xs font-semibold bg-yellow-100 text-yellow-800 rounded-full">Rascunho</span>';
+
+                tbody.innerHTML += `
+                    <tr class="hover:bg-gray-50">
+                        <td class="px-6 py-4">
+                            <div class="text-sm font-medium text-gray-900">${post.title}</div>
+                            <div class="text-sm text-gray-500">${post.summary.substring(0, 60)}...</div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="px-2 py-1 text-xs font-semibold bg-${category.color}-100 text-${category.color}-800 rounded-full">
+                                ${category.icon} ${category.name}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4">${statusBadge}</td>
+                        <td class="px-6 py-4 text-sm text-gray-500">
+                            ${post.views.toLocaleString()}
+                        </td>
+                        <td class="px-6 py-4 text-sm text-gray-500">
+                            ${new Date(post.date).toLocaleDateString('pt-BR')}
+                            <div class="text-xs text-gray-400">${post.readTime} min de leitura</div>
+                        </td>
+                        <td class="px-6 py-4 text-sm font-medium space-x-2">
+                            <button onclick="editPost(${post.id})" class="text-blue-600 hover:text-blue-900">Editar</button>
+                            <button onclick="deletePost(${post.id})" class="text-red-600 hover:text-red-900">Excluir</button>
+                            ${post.status === 'published' ? `<button onclick="viewArticle(${post.id})" class="text-green-600 hover:text-green-900">Ver</button>` : ''}
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function updateAnalytics() {
+            const totalPosts = posts.length;
+            const publishedPosts = posts.filter(p => p.status === 'published').length;
+            const draftPosts = posts.filter(p => p.status === 'draft').length;
+            const totalViews = posts.reduce((sum, post) => sum + post.views, 0);
+
+            document.getElementById('totalPosts').textContent = totalPosts;
+            document.getElementById('publishedPosts').textContent = publishedPosts;
+            document.getElementById('draftPosts').textContent = draftPosts;
+            document.getElementById('totalViews').textContent = totalViews.toLocaleString();
+        }
+
+        // Modal Management
+        document.getElementById('newPostBtn').addEventListener('click', function() {
+            editingPostId = null;
+            document.getElementById('modalTitle').textContent = 'Novo Post';
+            document.getElementById('postForm').reset();
+            document.getElementById('postModal').classList.remove('hidden');
+            document.getElementById('postModal').classList.add('flex');
+        });
+
+        document.getElementById('closeModal').addEventListener('click', closeModal);
+        document.getElementById('cancelBtn').addEventListener('click', closeModal);
+
+        function closeModal() {
+            document.getElementById('postModal').classList.add('hidden');
+            document.getElementById('postModal').classList.remove('flex');
+            document.getElementById('postForm').reset();
+            editingPostId = null;
+        }
+
+        // Post CRUD Operations
+        document.getElementById('postForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const postData = {
+                title: document.getElementById('postTitle').value,
+                category: document.getElementById('postCategory').value,
+                summary: document.getElementById('postSummary').value,
+                content: document.getElementById('postContent').value,
+                status: document.getElementById('postStatus').value,
+                readTime: parseInt(document.getElementById('readTime').value),
+                date: new Date().toISOString().split('T')[0],
+                views: 0
+            };
+
+            if (editingPostId) {
+                // Update existing post
+                const postIndex = posts.findIndex(p => p.id === editingPostId);
+                posts[postIndex] = { ...posts[postIndex], ...postData };
+                alert('Post atualizado com sucesso!');
+            } else {
+                // Create new post
+                postData.id = Date.now();
+                posts.push(postData);
+                alert('Post criado com sucesso!');
+            }
+
+            localStorage.setItem('techmind_posts', JSON.stringify(posts));
+            loadAdminPosts();
+            updateAnalytics();
+            closeModal();
+        });
+
+        function editPost(id) {
+            const post = posts.find(p => p.id === id);
+            if (!post) return;
+
+            editingPostId = id;
+            document.getElementById('modalTitle').textContent = 'Editar Post';
+            document.getElementById('postTitle').value = post.title;
+            document.getElementById('postCategory').value = post.category;
+            document.getElementById('postSummary').value = post.summary;
+            document.getElementById('postContent').value = post.content;
+            document.getElementById('postStatus').value = post.status;
+            document.getElementById('readTime').value = post.readTime;
+
+            document.getElementById('postModal').classList.remove('hidden');
+            document.getElementById('postModal').classList.add('flex');
+        }
+
+        function deletePost(id) {
+            if (confirm('Tem certeza que deseja excluir este post?')) {
+                posts = posts.filter(p => p.id !== id);
+                localStorage.setItem('techmind_posts', JSON.stringify(posts));
+                loadAdminPosts();
+                updateAnalytics();
+                alert('Post excluído com sucesso!');
+            }
+        }
+
+        // Close modals when clicking outside
+        document.getElementById('postModal').addEventListener('click', function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        document.getElementById('articleModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                document.getElementById('articleModal').classList.add('hidden');
+                document.getElementById('articleModal').classList.remove('flex');
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9688920c066cf62b',t:'MTc1NDA4NTIyOS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
